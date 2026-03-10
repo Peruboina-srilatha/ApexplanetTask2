@@ -1,0 +1,58 @@
+/* FORM VALIDATION */
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+
+e.preventDefault()
+
+let name = document.getElementById("name").value
+let email = document.getElementById("email").value
+let message = document.getElementById("message").value
+let msg = document.getElementById("formMessage")
+
+if(name=="" || email=="" || message==""){
+msg.innerHTML="All fields are required"
+msg.style.color="red"
+return
+}
+
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/
+
+if(!email.match(emailPattern)){
+msg.innerHTML="Enter valid email"
+msg.style.color="red"
+return
+}
+
+msg.innerHTML="Form Submitted Successfully!"
+msg.style.color="green"
+
+})
+
+
+
+/* TODO LIST */
+
+function addTask(){
+
+let taskInput=document.getElementById("taskInput")
+let taskText=taskInput.value
+
+if(taskText==="") return
+
+let li=document.createElement("li")
+li.innerHTML=taskText
+
+let removeBtn=document.createElement("button")
+removeBtn.innerText="Delete"
+
+removeBtn.onclick=function(){
+li.remove()
+}
+
+li.appendChild(removeBtn)
+
+document.getElementById("taskList").appendChild(li)
+
+taskInput.value=""
+
+}
